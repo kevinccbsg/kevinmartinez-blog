@@ -23,6 +23,7 @@ export const meta: Route.MetaFunction = ({ loaderData }) => {
     type: "article",
     canonical: post.canonicalUrl,
     publishedTime: post.date,
+    tags: post.tags,
   });
 };
 

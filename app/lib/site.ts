@@ -30,9 +30,10 @@ type MetaInput = {
   type?: "website" | "article";
   canonical?: string;
   publishedTime?: string;
+  tags?: string[];
 };
 
-export function pageMeta({ title, description, path, image, type = "website", canonical, publishedTime }: MetaInput) {
+export function pageMeta({ title, description, path, image, type = "website", canonical, publishedTime, tags = [] }: MetaInput) {
   const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} | Engineering quality, testing and TWD`;
   const url = absoluteUrl(path);
   const imageUrl = image ? (image.startsWith("http") ? image : `${SITE.url}${image}`) : `${SITE.url}${SITE.ogImage}`;
@@ -51,6 +52,26 @@ export function pageMeta({ title, description, path, image, type = "website", ca
     { name: "twitter:description", content: description },
     { name: "twitter:image", content: imageUrl },
     ...(publishedTime ? [{ property: "article:published_time", content: publishedTime }] : []),
+    ...(type === "article" ? [{ property: "article:author", content: SITE.fullName }] : []),
+    ...tags.map((tag) => ({ property: "article:tag", content: tag })),
+    ...(type === "article" && title
+      ? [
+          {
+            "script:ld+json": {
+              "@context": "https://schema.org",
+              "@type": "BlogPosting",
+              headline: title,
+              description,
+              image: imageUrl,
+              datePublished: publishedTime,
+              url,
+              mainEntityOfPage: canonical ?? url,
+              keywords: tags.join(", "),
+              author: { "@type": "Person", name: SITE.fullName, url: SITE.url },
+            },
+          },
+        ]
+      : []),
   ];
 }
 
