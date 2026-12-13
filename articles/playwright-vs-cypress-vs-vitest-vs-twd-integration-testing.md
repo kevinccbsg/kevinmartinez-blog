@@ -12,7 +12,7 @@ tags:
 cover_image: /posts/integration-comparison/cover.png
 ---
 
-> **Update (December 2026):** Vitest Browser Mode is now the fifth suite in the repo: 209 of 209 tests in a real browser, 10 s on a laptop, on par with TWD in CI. The charts in this post are updated with it and with every CI run since; the tables below keep the original numbers. The full comparison is in the follow-up: [Vitest Browser Mode vs jsdom: 209 Integration Tests in a Real Browser](/posts/vitest-browser-mode-vs-jsdom-integration-tests/).
+> **Update (December 2026):** the CI numbers and charts now use every run since this post went out: 13 per browser tool and 9 for Vitest. The order and the conclusions held. A fifth suite has joined the repo since, Vitest Browser Mode, which runs all 209 tests in a real browser and lands next to TWD in CI. It has its own post: [Vitest Browser Mode vs jsdom: 209 Integration Tests in a Real Browser](/posts/vitest-browser-mode-vs-jsdom-integration-tests/).
 
 Cypress is the tool that made me enjoy frontend testing, and it is the reason TWD exists. Playwright is what most teams I work with reach for today. Vitest with Testing Library is how most of them write integration tests. So when I wanted numbers on TWD, I did not want a benchmark built to make it look good. I wanted the same tests, written the way each tool asks, on an app that looks like the ones we actually build.
 
@@ -122,28 +122,28 @@ Same case, same shape. Playwright's auto-waiting assertions and Cypress's chaine
 
 | Tool | Runs in | Tests | Local run | CI: test step | CI: whole job | Coverage (lines) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| Vitest (defaults) | jsdom, no browser | 204 of 209 | 8 s | 44 s | 1 min 07 s | 94.5 % |
+| Vitest (defaults) | jsdom, no browser | 204 of 209 | 8 s | 36 s | 58 s | 94.5 % |
 | TWD | Chrome | 209 | 51 s | 57 s | 1 min 24 s | 97.9 % |
-| Cypress (defaults) | Chrome | 209 | 1 min 45 s | 4 min 49 s | 5 min 23 s | 97.7 % |
-| Playwright (template: 5 workers local, 1 in CI) | Chrome | 209 | 1.9 min | 6 min 11 s | 7 min 51 s | 97.7 % |
+| Cypress (defaults) | Chrome | 209 | 1 min 45 s | 4 min 47 s | 5 min 12 s | 97.7 % |
+| Playwright (template: 5 workers local, 1 in CI) | Chrome | 209 | 1.9 min | 6 min 48 s | 7 min 38 s | 97.7 % |
 
-The three browser suites pass 209 of 209, and Vitest 204, with no retries. Every CI run was green: 8 runs of each browser tool and 4 of Vitest, without a single flaky test.
+The three browser suites pass 209 of 209, and Vitest 204, with no retries. Every CI run was green: 13 runs of each browser tool and 9 of Vitest, without a single flaky test.
 
 How the numbers were taken:
 
 - **Local**: an Apple M4 with 10 cores, without coverage, the time each tool reports, median of three runs. Playwright reports minutes with one decimal, so its local time stays as 1.9 min.
 - **CI**: GitHub Actions `ubuntu-latest` (4 cores) with coverage on, the median of every run since the suites were complete. The whole job includes install, browser download, lint and the coverage report.
-- **Variation**: shared runners move a lot. The test step ranged from 34 to 47 s for Vitest, 51 to 62 s for TWD, 3 min 46 s to 5 min 28 s for Cypress and 4 min 45 s to 7 min 28 s for Playwright. The order held in every run.
+- **Variation**: shared runners move a lot. The test step ranged from 28 to 44 s for Vitest, 51 to 68 s for TWD, 3 min 41 s to 5 min 29 s for Cypress and 4 min 43 s to 7 min 28 s for Playwright. The order held in every run.
 
 ## Two groups, and one tool in the middle
 
 ![What each tool runs the tests on, and how long it takes: TWD and Vitest Browser Mode run in a real browser in about a minute; Vitest runs in jsdom in about the same time; Cypress and Playwright run in a real browser in five to seven minutes](/posts/integration-comparison/where-each-tool-sits.png)
 
-The numbers split into two groups. Vitest and TWD run the suite in about a minute in CI. Playwright and Cypress take five to six times longer. What sets the groups apart is mostly one design decision on each side.
+The numbers split into two groups. Vitest and TWD run the suite in about a minute in CI (so does Vitest Browser Mode, added later). Playwright and Cypress take five to seven times longer. What sets the groups apart is mostly one design decision on each side.
 
 Playwright and Cypress start every test from a clean page. Each of the 209 tests loads the app again, boots React again and signs in again. That is exactly what you want for end-to-end tests: no test can leak state into the next one, and a failure is always about that test. Across 209 integration tests, it also means 209 app loads.
 
-Vitest is the fastest because jsdom paints nothing. There is no layout, no canvas and nothing to load, and the test files run in parallel on every core. Locally, on 10 cores, that is 8 s against TWD's 51 s; on CI's 4 cores the gap shrinks to 44 s against 57 s. The more cores, the more Vitest gains.
+Vitest is the fastest because jsdom paints nothing. There is no layout, no canvas and nothing to load, and the test files run in parallel on every core. Locally, on 10 cores, that is 8 s against TWD's 51 s; on CI's 4 cores the gap shrinks to 36 s against 57 s. The more cores, the more Vitest gains.
 
 TWD sits in the middle. Like Playwright and Cypress, every case runs in a real browser, and you can watch it and replay it from the sidebar on top of your app. Like Vitest, it runs in the one-minute group, because it runs inside the app that is already loaded: tests run one after another in the same tab, so the app boots once and each test only renders what it needs.
 
@@ -194,7 +194,7 @@ None of that extra work is exotic. It is each tool's own way of doing things. It
 ## Limits of this study
 
 - **One app.** A different app, with heavier pages or more network, could move the numbers.
-- **A handful of runs.** Eight CI runs per browser tool and four of Vitest, with medians and ranges published.
+- **A handful of runs.** Thirteen CI runs per browser tool and nine of Vitest, with medians and ranges published.
 - **The suite was written for TWD first** and then ported. The ports follow each tool's documented practices, and they are in the repo for anyone to review or improve. A pull request that makes any of the other suites faster or more idiomatic is welcome.
 
 ## Where each one fits
