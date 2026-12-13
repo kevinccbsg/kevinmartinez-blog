@@ -12,6 +12,8 @@ tags:
 cover_image: /posts/integration-comparison/cover.png
 ---
 
+> **Update (December 2026):** Vitest Browser Mode is now the fifth suite in the repo: 209 of 209 tests in a real browser, 10 s on a laptop, on par with TWD in CI. The charts in this post are updated with it and with every CI run since; the tables below keep the original numbers. The full comparison is in the follow-up: [Vitest Browser Mode vs jsdom: 209 Integration Tests in a Real Browser](/posts/vitest-browser-mode-vs-jsdom-integration-tests/).
+
 Cypress is the tool that made me enjoy frontend testing, and it is the reason TWD exists. Playwright is what most teams I work with reach for today. Vitest with Testing Library is how most of them write integration tests. So when I wanted numbers on TWD, I did not want a benchmark built to make it look good. I wanted the same tests, written the way each tool asks, on an app that looks like the ones we actually build.
 
 This is the result: one back office, 209 integration tests, four tools, and every line of it [on GitHub](https://github.com/BRIKEV/twd-backoffice-example).
@@ -116,7 +118,7 @@ Same case, same shape. Playwright's auto-waiting assertions and Cypress's chaine
 
 ## The results
 
-![CI test step for the 209 tests, median of every run: Vitest 44 s, TWD 57 s, Cypress 4 min 49 s, Playwright 6 min 11 s](/posts/integration-comparison/ci-times.png)
+![CI test step for the 209 tests, median of every run: Vitest 36 s, Vitest Browser Mode 50 s, TWD 57 s, Cypress 4 min 47 s, Playwright 6 min 48 s](/posts/integration-comparison/ci-times.png)
 
 | Tool | Runs in | Tests | Local run | CI: test step | CI: whole job | Coverage (lines) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -135,7 +137,7 @@ How the numbers were taken:
 
 ## Two groups, and one tool in the middle
 
-![What each tool runs the tests on, and how long it takes: TWD runs in a real browser in about a minute; Vitest runs in jsdom in about the same time; Cypress and Playwright run in a real browser in five to six minutes](/posts/integration-comparison/where-each-tool-sits.png)
+![What each tool runs the tests on, and how long it takes: TWD and Vitest Browser Mode run in a real browser in about a minute; Vitest runs in jsdom in about the same time; Cypress and Playwright run in a real browser in five to seven minutes](/posts/integration-comparison/where-each-tool-sits.png)
 
 The numbers split into two groups. Vitest and TWD run the suite in about a minute in CI. Playwright and Cypress take five to six times longer. What sets the groups apart is mostly one design decision on each side.
 
