@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import type { Route } from "./+types/home";
 import { getAllPosts } from "~/lib/posts.server";
-import { pageMeta, SITE } from "~/lib/site";
+import { pageMeta, SITE, siteJsonLd } from "~/lib/site";
 import { PostList } from "~/components/post-list";
 import { TestRun } from "~/components/test-run";
 
@@ -10,8 +10,10 @@ export async function loader() {
   return { latest: posts.slice(0, 6), total: posts.length };
 }
 
-export const meta: Route.MetaFunction = () =>
-  pageMeta({ description: SITE.headline, path: "/" });
+export const meta: Route.MetaFunction = () => [
+  ...pageMeta({ description: SITE.headline, path: "/" }),
+  siteJsonLd,
+];
 
 export default function Home({ loaderData }: Route.ComponentProps) {
   const { latest, total } = loaderData;

@@ -43,4 +43,14 @@ describe("Post page", () => {
     twd.should(article, "have.attr", "lang", "es");
     twd.should(await screenDom.findByText("2 jun 2025"), "be.visible");
   });
+
+  it("links a translated post to its other language", async () => {
+    const spanish = posts[1];
+    const translation = { slug: "react-router-data-mode-part-3", lang: "en" as const, title: "React Router Data Mode: Part 3" };
+    renderRoute(PostPage, { path: "/posts/:slug", url: `/posts/${spanish.slug}`, loaderData: { post: spanish, html: "<p>Hola</p>", translation } });
+
+    const link = await screenDom.findByRole("link", { name: "Read this post in English" });
+    twd.should(link, "have.attr", "href", "/posts/react-router-data-mode-part-3");
+    twd.should(link, "have.attr", "hreflang", "en");
+  });
 });

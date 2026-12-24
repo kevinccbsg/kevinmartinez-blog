@@ -13,6 +13,7 @@ tags:
 cover_image: >-
   https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F0ybu26i49el16a0k4uaf.png
 lang: es
+translation: react-router-v7-remains-strong-clarity-after-the-wake-up-remix-announcement
 devto_url: >-
   https://dev.to/kevinccbsg/que-pasara-con-react-router-tranquilidad-tras-el-anuncio-wake-up-remix-3kj0
 ---

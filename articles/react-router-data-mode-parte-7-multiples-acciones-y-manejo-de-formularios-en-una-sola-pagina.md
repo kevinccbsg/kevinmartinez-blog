@@ -12,6 +12,7 @@ tags:
 cover_image: >-
   https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Figf0ldtf711ums9pwds1.webp
 lang: es
+translation: react-router-data-mode-part-7-multiple-actions-and-form-handling
 devto_url: >-
   https://dev.to/kevinccbsg/react-router-data-mode-parte-7-multiples-acciones-y-manejo-de-formularios-en-una-sola-pagina-4bm9
 ---

@@ -22,6 +22,41 @@ export function absoluteUrl(path: string) {
   return `${SITE.url}${withSlash}`;
 }
 
+export type Lang = "en" | "es";
+
+const OG_LOCALE: Record<Lang, string> = { en: "en_US", es: "es_ES" };
+// Size of public/twd-og.png, the fallback share image.
+const OG_IMAGE_SIZE = { width: "1200", height: "630" };
+
+const AUTHOR = {
+  "@type": "Person",
+  "@id": `${SITE.url}/#person`,
+  name: SITE.fullName,
+  alternateName: SITE.name,
+  url: `${SITE.url}/about/`,
+  image: `${SITE.url}/kevin.jpg`,
+  sameAs: [SITE.links.github, SITE.links.linkedin, SITE.links.devto],
+};
+
+// Structured data for the home page: who the site belongs to.
+export const siteJsonLd = {
+  "script:ld+json": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${SITE.url}/#website`,
+        url: `${SITE.url}/`,
+        name: SITE.name,
+        description: SITE.headline,
+        inLanguage: "en",
+        publisher: { "@id": AUTHOR["@id"] },
+      },
+      { ...AUTHOR, jobTitle: "Software Architect", description: SITE.headline },
+    ],
+  },
+};
+
 type MetaInput = {
   title?: string;
   description: string;
@@ -31,9 +66,12 @@ type MetaInput = {
   canonical?: string;
   publishedTime?: string;
   tags?: string[];
+  lang?: Lang;
+  /** The same page in other languages, as site paths. */
+  alternates?: { lang: Lang; path: string }[];
 };
 
-export function pageMeta({ title, description, path, image, type = "website", canonical, publishedTime, tags = [] }: MetaInput) {
+export function pageMeta({ title, description, path, image, type = "website", canonical, publishedTime, tags = [], lang = "en", alternates = [] }: MetaInput) {
   const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} | Engineering quality, testing and TWD`;
   const url = absoluteUrl(path);
   const imageUrl = image ? (image.startsWith("http") ? image : `${SITE.url}${image}`) : `${SITE.url}${SITE.ogImage}`;
@@ -41,12 +79,35 @@ export function pageMeta({ title, description, path, image, type = "website", ca
     { title: fullTitle },
     { name: "description", content: description },
     { tagName: "link", rel: "canonical", href: canonical ?? url },
+    // Let Google show the large image preview in results and Discover.
+    { name: "robots", content: "index, follow, max-image-preview:large" },
+    // hreflang has to list the page itself as well as its translations.
+    ...(alternates.length
+      ? [
+          { tagName: "link", rel: "alternate", hrefLang: lang, href: url },
+          ...alternates.map((alt) => ({ tagName: "link", rel: "alternate", hrefLang: alt.lang, href: absoluteUrl(alt.path) })),
+          {
+            tagName: "link",
+            rel: "alternate",
+            hrefLang: "x-default",
+            href: lang === "en" ? url : absoluteUrl((alternates.find((alt) => alt.lang === "en") ?? alternates[0]).path),
+          },
+        ]
+      : []),
     { property: "og:type", content: type },
     { property: "og:site_name", content: SITE.name },
     { property: "og:title", content: title ?? SITE.name },
     { property: "og:description", content: description },
     { property: "og:url", content: url },
     { property: "og:image", content: imageUrl },
+    ...(image
+      ? []
+      : [
+          { property: "og:image:width", content: OG_IMAGE_SIZE.width },
+          { property: "og:image:height", content: OG_IMAGE_SIZE.height },
+        ]),
+    { property: "og:locale", content: OG_LOCALE[lang] },
+    ...alternates.map((alt) => ({ property: "og:locale:alternate", content: OG_LOCALE[alt.lang] })),
     { name: "twitter:card", content: "summary_large_image" },
     { name: "twitter:title", content: title ?? SITE.name },
     { name: "twitter:description", content: description },
@@ -64,10 +125,13 @@ export function pageMeta({ title, description, path, image, type = "website", ca
               description,
               image: imageUrl,
               datePublished: publishedTime,
+              dateModified: publishedTime,
+              inLanguage: lang,
               url,
               mainEntityOfPage: canonical ?? url,
               keywords: tags.join(", "),
-              author: { "@type": "Person", name: SITE.fullName, url: SITE.url },
+              author: AUTHOR,
+              publisher: { "@id": AUTHOR["@id"] },
             },
           },
         ]

@@ -15,6 +15,8 @@ export type PostMeta = {
   canonicalUrl?: string;
   series?: string;
   devtoUrl?: string;
+  /** Slug of the same post in the other language (set on either side of the pair). */
+  translation?: string;
 };
 
 export type Post = PostMeta & { body: string };
@@ -57,20 +59,38 @@ async function readPost(file: string): Promise<(Post & { draft: boolean })> {
     canonicalUrl: optionalString(data.canonical_url),
     series: optionalString(data.series),
     devtoUrl: optionalString(data.devto_url),
+    translation: optionalString(data.translation),
     draft: data.draft === true,
     body: content,
   };
+}
+
+// `translation` is written on one post of a pair; mirror it onto the other so both
+// pages can point at each other (hreflang only counts when it is reciprocal).
+function linkTranslations(posts: Post[]) {
+  const bySlug = new Map(posts.map((p) => [p.slug, p]));
+  for (const post of posts.filter((p) => p.translation)) {
+    const other = bySlug.get(post.translation!);
+    if (!other) throw new Error(`${post.slug}.md: "translation" points to a missing post "${post.translation}"`);
+    if (other.lang === post.lang) {
+      throw new Error(`${post.slug}.md: "translation" points to "${other.slug}", which is in the same language`);
+    }
+    if (other.translation && other.translation !== post.slug) {
+      throw new Error(`${other.slug}.md: "translation" should point back to "${post.slug}"`);
+    }
+    other.translation = post.slug;
+  }
 }
 
 let cache: Promise<Post[]> | undefined;
 
 async function loadAll(): Promise<Post[]> {
   const files = (await fs.readdir(ARTICLES_DIR)).filter((f) => f.endsWith(".md"));
-  const posts = await Promise.all(files.map(readPost));
-  return posts
+  const posts = (await Promise.all(files.map(readPost)))
     .filter((p) => !p.draft)
-    .map(({ draft: _draft, ...post }) => post)
-    .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
+    .map(({ draft: _draft, ...post }) => post);
+  linkTranslations(posts);
+  return posts.sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
 }
 
 function all(): Promise<Post[]> {

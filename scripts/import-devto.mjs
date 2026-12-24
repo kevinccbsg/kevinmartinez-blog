@@ -147,7 +147,10 @@ for (const summary of targets) {
     devto_url: article.url,
   };
 
-  const exists = await fs.access(file).then(() => true, () => false);
+  const previous = await fs.readFile(file, "utf8").then((raw) => matter(raw).data, () => null);
+  const exists = previous !== null;
+  // Not on dev.to: written by hand here, so a re-import must not drop it.
+  if (previous?.translation) frontmatter.translation = previous.translation;
   await fs.writeFile(file, matter.stringify(body, frontmatter));
   exists ? updated++ : created++;
   console.log(`${exists ? "updated" : "created"}  articles/${slug}.md`);

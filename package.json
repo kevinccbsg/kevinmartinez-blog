@@ -8,6 +8,7 @@
     "start": "npx serve build/client",
     "typecheck": "react-router typegen && tsc",
     "import:devto": "node scripts/import-devto.mjs",
+    "devto:canonical": "node scripts/devto-canonical.mjs",
     "check:build": "node scripts/check-build.mjs",
     "test:ci": "twd-cli run",
     "dev:ci": "CI=true react-router dev",

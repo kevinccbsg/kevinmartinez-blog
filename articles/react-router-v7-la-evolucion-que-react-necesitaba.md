@@ -11,6 +11,7 @@ tags:
   - react
   - reactrouter
 lang: es
+translation: react-router-v7-the-evolution-react-needed
 devto_url: >-
   https://dev.to/kevinccbsg/react-router-v7-la-evolucion-que-react-necesitaba-47pc
 ---
