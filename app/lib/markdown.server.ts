@@ -26,11 +26,26 @@ function resolveLang(lang: string | undefined): string {
 
 const marked = new Marked({ gfm: true });
 
+// Links to this site written as full URLs (posts are cross-posted, so some are) become
+// paths: no 301 through the bare domain, and they navigate client-side like any other.
+const OWN_ORIGIN = /^https?:\/\/(?:www\.)?kevinmartinez\.dev(?=\/|$)/i;
+
+// The first image is usually above the fold; every later one can wait for scroll.
+function lazyLoadImages(html: string): string {
+  let seen = 0;
+  return html.replace(/<img /g, (tag) => (seen++ === 0 ? tag : '<img loading="lazy" decoding="async" '));
+}
+
 export async function renderMarkdown(source: string): Promise<string> {
   const shiki = await getHighlighter();
   const tokens = marked.lexer(source);
 
   marked.walkTokens(tokens, (token: Token) => {
+    if (token.type === "link") {
+      const link = token as Tokens.Link;
+      link.href = link.href.replace(OWN_ORIGIN, "") || "/";
+      return;
+    }
     if (token.type !== "code") return;
     const code = token as Tokens.Code;
     const html = shiki.codeToHtml(code.text, {
@@ -42,5 +57,5 @@ export async function renderMarkdown(source: string): Promise<string> {
     Object.assign(token, { type: "html", block: true, pre: false, raw: code.raw, text: html });
   });
 
-  return marked.parser(tokens);
+  return lazyLoadImages(marked.parser(tokens));
 }

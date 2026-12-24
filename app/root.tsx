@@ -1,4 +1,4 @@
-import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation } from "react-router";
+import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation, useMatches } from "react-router";
 import type { Route } from "./+types/root";
 import { SiteHeader } from "./components/site-header";
 import { SiteFooter } from "./components/site-footer";
@@ -23,8 +23,12 @@ const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t===
 export function Layout({ children }: { children: React.ReactNode }) {
   // The TWD mount page renders bare so tests only see the component under test.
   const bare = useLocation().pathname === "/testing";
+  // A Spanish post is a Spanish document: search engines and screen readers read <html lang>.
+  const postLang = useMatches()
+    .map((match) => (match.loaderData as { post?: { lang?: string } } | undefined)?.post?.lang)
+    .find(Boolean);
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={postLang === "es" ? "es" : "en"} suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -37,7 +41,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           children
         ) : (
           <>
-            <a href="#main" className="skip-link">Skip to content</a>
+            <a href="#main" className="skip-link" lang="en">Skip to content</a>
             <SiteHeader />
             <main id="main">{children}</main>
             <SiteFooter />

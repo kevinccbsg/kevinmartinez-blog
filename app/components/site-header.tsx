@@ -3,7 +3,7 @@ import { ThemeToggle } from "./theme-toggle";
 
 export function SiteHeader() {
   return (
-    <header className="site-header">
+    <header className="site-header" lang="en">
       <div className="site-header-inner">
         <Link to="/" className="wordmark">
           <img src="/twd-logo.png" alt="" width="28" height="29" />

@@ -8,35 +8,35 @@
 # Old Gatsby URLs
 [[redirects]]
   from = "/pages/about"
-  to = "/about"
+  to = "/about/"
   status = 301
 
 [[redirects]]
   from = "/category/*"
-  to = "/posts"
+  to = "/posts/"
   status = 301
 
 [[redirects]]
   from = "/pages/contacts"
-  to = "/about"
+  to = "/about/"
   status = 301
 
 [[redirects]]
   from = "/tags"
-  to = "/posts"
+  to = "/posts/"
   status = 301
 
 [[redirects]]
   from = "/categories"
-  to = "/posts"
+  to = "/posts/"
   status = 301
 
 [[redirects]]
   from = "/tag/node-js"
-  to = "/posts?tag=nodejs"
+  to = "/posts/?tag=nodejs"
   status = 301
 
 [[redirects]]
   from = "/tag/:tag"
-  to = "/posts?tag=:tag"
+  to = "/posts/?tag=:tag"
   status = 301

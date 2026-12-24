@@ -2,7 +2,7 @@ import { SITE } from "~/lib/site";
 
 export function SiteFooter() {
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" lang="en">
       <div className="site-footer-inner">
         <p>
           Written by Kevin Martínez. Tested with <a href={SITE.links.twd}>TWD</a>.

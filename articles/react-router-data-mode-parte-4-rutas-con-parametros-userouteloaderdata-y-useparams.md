@@ -14,6 +14,7 @@ tags:
 cover_image: >-
   https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F5bpqvjbpzsmp5dagfszn.png
 lang: es
+translation: react-router-data-mode-part-4-routes-with-parameters-userouteloaderdata-and-useparams
 devto_url: >-
   https://dev.to/kevinccbsg/react-router-data-mode-parte-4-rutas-con-parametros-userouteloaderdata-y-useparams-4ccd
 ---

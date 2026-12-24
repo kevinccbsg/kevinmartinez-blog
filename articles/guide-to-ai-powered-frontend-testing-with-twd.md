@@ -32,7 +32,7 @@ The starting point. Run `/twd:setup` to analyze your project, answer a few quest
 
 The core of the workflow. The `/twd` skill writes tests based on your project patterns, sends them to your browser via WebSocket, reads pass/fail results, and iterates until they're green. No screenshots, no heavy payloads — just a tight write-run-fix loop.
 
-**3. [From Local Tests to CI in One Command](http://dev.to/kevinccbsg/from-local-tests-to-ci-in-one-command-p9e)**
+**3. [From Local Tests to CI in One Command](/posts/from-local-tests-to-ci-in-one-command)**
 
 Once you have tests, `/twd:ci-setup` detects your project configuration and generates a GitHub Actions workflow using the official `twd-cli` action. Coverage, contract validation, Puppeteer setup — handled automatically.
 

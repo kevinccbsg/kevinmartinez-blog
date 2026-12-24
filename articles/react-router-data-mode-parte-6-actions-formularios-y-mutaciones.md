@@ -12,6 +12,7 @@ tags:
 cover_image: >-
   https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fhflzsrcwt2nafixvfpdv.png
 lang: es
+translation: react-router-data-mode-part-6-actions-forms-and-mutations
 devto_url: >-
   https://dev.to/kevinccbsg/react-router-data-mode-parte-6-actions-formularios-y-mutaciones-5354
 ---

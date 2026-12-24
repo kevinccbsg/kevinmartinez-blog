@@ -1,6 +1,6 @@
 import { data, Link } from "react-router";
 import type { Route } from "./+types/post";
-import { getPost } from "~/lib/posts.server";
+import { getAllPosts, getPost } from "~/lib/posts.server";
 import { renderMarkdown } from "~/lib/markdown.server";
 import { formatDate, pageMeta } from "~/lib/site";
 import { LangBadge } from "~/components/post-list";
@@ -9,13 +9,20 @@ export async function loader({ params }: Route.LoaderArgs) {
   const post = await getPost(params.slug);
   if (!post) throw data(null, { status: 404 });
   const { body, ...meta } = post;
-  return { post: meta, html: await renderMarkdown(body) };
+  const other = post.translation ? (await getAllPosts()).find((p) => p.slug === post.translation) : undefined;
+  return {
+    post: meta,
+    html: await renderMarkdown(body),
+    translation: other ? { slug: other.slug, lang: other.lang, title: other.title } : null,
+  };
 }
 
 export const meta: Route.MetaFunction = ({ loaderData }) => {
   if (!loaderData) return [{ title: "Post not found | Kevin Martínez" }];
-  const { post } = loaderData;
+  const { post, translation } = loaderData;
   return pageMeta({
+    lang: post.lang,
+    alternates: translation ? [{ lang: translation.lang, path: `/posts/${translation.slug}` }] : [],
     title: post.title,
     description: post.description,
     path: `/posts/${post.slug}`,
@@ -28,7 +35,7 @@ export const meta: Route.MetaFunction = ({ loaderData }) => {
 };
 
 export default function PostPage({ loaderData }: Route.ComponentProps) {
-  const { post, html } = loaderData;
+  const { post, html, translation } = loaderData;
   return (
     <article className="article" lang={post.lang}>
       <header className="article-header">
@@ -39,6 +46,13 @@ export default function PostPage({ loaderData }: Route.ComponentProps) {
         </p>
         <h1>{post.title}</h1>
         <p className="lede">{post.description}</p>
+        {translation && (
+          <p className="article-translation" lang={translation.lang}>
+            <Link to={`/posts/${translation.slug}`} hrefLang={translation.lang} title={translation.title}>
+              {translation.lang === "es" ? "Leer este artículo en español" : "Read this post in English"}
+            </Link>
+          </p>
+        )}
         {post.tags.length > 0 && (
           <ul className="tags" aria-label="Tags">
             {post.tags.map((tag) => (
