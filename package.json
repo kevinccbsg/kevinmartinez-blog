@@ -36,9 +36,8 @@
     "nyc": "^18.0.0",
     "tailwindcss": "^4.3.3",
     "twd-cli": "1.15.0",
-    "twd-js": "1.17.0",
+    "twd-js": "1.19.0",
     "twd-lint": "1.0.1",
-    "twd-relay": "1.4.0",
     "typescript": "^5.9.3",
     "vite": "^8.4.4",
     "vite-plugin-istanbul": "^9.0.1"

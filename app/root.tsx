@@ -50,12 +50,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <ScrollRestoration />
         <Scripts />
         {/* After <Scripts /> so React Router's HMR preamble exists before test files load. */}
-        {import.meta.env.DEV && (
-          <>
-            <script type="module" src="/@id/virtual:twd/init" />
-            <script type="module" src="/@id/virtual:twd-relay/connect" />
-          </>
-        )}
+        {import.meta.env.DEV && <script type="module" src="/@id/virtual:twd/init" />}
       </body>
     </html>
   );

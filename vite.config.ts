@@ -1,8 +1,7 @@
 import { reactRouter } from "@react-router/dev/vite";
 import tailwindcss from "@tailwindcss/vite";
-import { defineConfig, type PluginOption } from "vite";
+import { defineConfig } from "vite";
 import { twd } from "twd-js/vite-plugin";
-import { twdRemote } from "twd-relay/vite";
 import istanbul from "vite-plugin-istanbul";
 
 export default defineConfig(({ command }) => ({
@@ -13,7 +12,6 @@ export default defineConfig(({ command }) => ({
     ...(command === "serve"
       ? [
           twd({ testFilePattern: "/**/*.twd.test.{ts,tsx}", serviceWorker: false }),
-          twdRemote() as PluginOption,
           // Instruments app code only when CI is set (npm run dev:ci) for twd-cli coverage.
           istanbul({
             include: "app/**",
@@ -38,6 +36,6 @@ export default defineConfig(({ command }) => ({
     },
   },
   optimizeDeps: {
-    include: ["twd-js/bundled", "twd-relay/browser"],
+    include: ["twd-js/bundled"],
   },
 }));

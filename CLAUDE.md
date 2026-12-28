@@ -12,8 +12,8 @@ Personal blog for kevinmartinez.dev. See README.md for commands and the post for
 - TWD tests live in `app/twd-tests/`. They mount route components into the dev-only
   `/testing` page (rendered without site chrome) through `createRoutesStub` with
   fixture data from `utils.tsx`.
-- The TWD init scripts in `root.tsx` must stay after `<Scripts />`, otherwise test
+- The TWD init script in `root.tsx` must stay after `<Scripts />`, otherwise test
   files load before React Router's HMR preamble and the sidebar never appears.
-- `twd-js`, `twd-relay` and `twd-cli` are pinned to exact versions.
+- `twd-js` and `twd-cli` are pinned to exact versions.
 - Design tokens are CSS variables at the top of `app/app.css` (TWD teal palette,
   light and dark).

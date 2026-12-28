@@ -8,7 +8,7 @@
 - **App URL**: http://localhost:5180 (twd-cli opens `/testing`, the bare mount page)
 - **Dev command**: npm run dev
 - **Default branch**: main
-- **Entry point**: app/root.tsx (TWD init scripts are rendered after `<Scripts />`)
+- **Entry point**: app/root.tsx (the TWD init script is rendered after `<Scripts />`)
 - **Public folder**: public/
 - **Closing run**: full suite
 
@@ -76,7 +76,7 @@ Any navigation away from the stubbed route lands on a `*` route that renders
 The `twd()` plugin runs with `serviceWorker: false`: there is no runtime API, all data
 comes from loaders, so pass fixture `loaderData` instead of `twd.mockRequest(...)`.
 If a feature ever fetches at runtime, enable the service worker first
-(`npx twd-js init public --save` and drop `serviceWorker: false`), then add
+(drop `serviceWorker: false`; the plugin serves the worker), then add
 `twd.clearRequestMockRules()` to `beforeEach`.
 
 ## Portals and Dialogs
