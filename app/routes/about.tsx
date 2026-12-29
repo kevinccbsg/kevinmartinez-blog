@@ -54,7 +54,7 @@ export default function About() {
         <p>
           Tests run inside the app you already have open, against the real DOM, with a sidebar that
           shows every step. The same tests run headless in CI with <code>twd-cli</code>, and AI agents
-          can trigger and read them through <code>twd-relay</code>. This blog is tested with it too.
+          can run them and read the results the same way. This blog is tested with it too.
         </p>
 
         <h2>Helping engineers grow</h2>
